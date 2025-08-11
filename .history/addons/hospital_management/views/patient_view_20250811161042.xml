@@ -1,0 +1,41 @@
+<!-- views/patient_view.xml -->
+<odoo>
+    <record id="view_hospital_patient_tree" model="ir.ui.view">
+        <field name="name">hospital.patient.tree</field>
+        <field name="model">hospital.patient</field>
+        <field name="type">tree</field> <!-- ✅ Added -->
+        <field name="arch" type="xml">
+            <tree>
+                <field name="patient_ref" string="Reference"/>
+                <field name="name" string="Patient Name"/>
+                <field name="age" string="Age"/>
+                <field name="phone" string="Phone"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hospital_patient_form" model="ir.ui.view">
+        <field name="name">hospital.patient.form</field>
+        <field name="model">hospital.patient</field>
+        <field name="type">form</field> <!-- ✅ Added -->
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="patient_ref"/>
+                        <field name="name"/>
+                        <field name="age"/>
+                        <field name="phone"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action for Patients -->
+    <record id="action_hospital_patient" model="ir.actions.act_window">
+        <field name="name">Patients</field>
+        <field name="res_model">hospital.patient</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
